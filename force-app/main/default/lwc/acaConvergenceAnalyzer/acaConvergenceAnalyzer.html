@@ -1,0 +1,171 @@
+<template>
+  <div class="aca-shell">
+    <div class="aca-hero slds-p-around_medium">
+      <div class="aca-hero-title">Automation Convergence Analyzer</div>
+      <div class="aca-hero-sub">Fixed-point checker for record-triggered automation (Flow + Apex)</div>
+      <div class="aca-hero-credit">
+        Built by <a href="https://orcid.org/0009-0000-2837-4731" target="_blank" rel="noopener">Jyotishko Roy</a>
+      </div>
+    </div>
+
+    <div class="slds-grid slds-wrap slds-p-around_small">
+      <div class="slds-col slds-size_1-of-1 slds-large-size_4-of-12 slds-p-around_small">
+        <lightning-card title="Analyze" icon-name="custom:custom67">
+          <div class="slds-p-around_medium">
+            <lightning-combobox
+              name="objectPick"
+              label="Object API Name"
+              placeholder="Select an object"
+              value={objectApiName}
+              options={objectOptions}
+              onchange={handleObjectChange}
+            ></lightning-combobox>
+
+            <div class="slds-m-top_small">
+              <lightning-button variant="brand" label="Run Analysis" onclick={runAnalysis} disabled={runDisabled}></lightning-button>
+              <lightning-button class="slds-m-left_x-small" variant="neutral" label="Refresh Objects" onclick={loadObjects}></lightning-button>
+            </div>
+
+            <template if:true={hint}>
+              <div class="aca-hint slds-m-top_small">{hint}</div>
+            </template>
+
+            <template if:true={error}>
+              <div class="aca-error slds-m-top_small">{error}</div>
+            </template>
+
+            <div class="aca-divider slds-m-vertical_medium"></div>
+
+            <div class="aca-muted">
+              <div class="aca-muted-h">One-time setup</div>
+              <ul class="aca-list">
+                <li>Remote Site Setting: <code>ACA_ThisOrg</code></li>
+                <li>URL: your org domain (Setup → My Domain)</li>
+              </ul>
+            </div>
+          </div>
+        </lightning-card>
+
+        <lightning-card title="Recent Runs" icon-name="custom:custom18" class="slds-m-top_small">
+          <div class="slds-p-around_small">
+            <template if:true={recentRuns}>
+              <template for:each={recentRuns} for:item="r">
+                <div key={r.Id} class="aca-run">
+                  <div class="aca-run-top">
+                    <div class="aca-run-title">{r.Name}</div>
+                    <div class="aca-run-status">{r.Status__c}</div>
+                  </div>
+                  <div class="aca-run-sub">Object: {r.ObjectApiName__c}</div>
+                  <div class="aca-run-sub">{r.Summary__c}</div>
+                </div>
+              </template>
+            </template>
+            <template if:false={recentRuns}>
+              <div class="aca-muted">No runs yet.</div>
+            </template>
+          </div>
+        </lightning-card>
+      </div>
+
+      <div class="slds-col slds-size_1-of-1 slds-large-size_8-of-12 slds-p-around_small">
+        <lightning-card title="Results" icon-name="custom:custom63">
+          <div class="slds-p-around_medium">
+            <template if:true={result}>
+              <div class="aca-summary">
+                <div class="aca-chip"><span class="aca-chip-h">Object</span> {result.objectApiName}</div>
+                <div class="aca-chip"><span class="aca-chip-h">Verdict</span> {result.verdict}</div>
+                <div class="aca-chip"><span class="aca-chip-h">Units</span> {result.unitCount}</div>
+                <div class="aca-chip"><span class="aca-chip-h">Cycles</span> {result.cycleCount}</div>
+              </div>
+
+              <div class="aca-note slds-m-top_small">{result.notes}</div>
+
+              <div class="aca-grid slds-m-top_medium">
+                <div class="aca-panel">
+                  <div class="aca-panel-h">Automation Units</div>
+                  <template for:each={result.units} for:item="u">
+                    <div key={u.id} class="aca-unit">
+                      <div class="aca-unit-top">
+                        <div class="aca-unit-name">{u.name}</div>
+                        <div class="aca-unit-tag">{u.unitType}</div>
+                      </div>
+                      <div class="aca-unit-sub">{u.detail}</div>
+
+                      <div class="aca-sets">
+                        <div class="aca-set">
+                          <div class="aca-set-h">Reads</div>
+                          <div class="aca-pillrow">
+                            <template for:each={u.reads} for:item="f">
+                              <span key={f} class="aca-pill">{f}</span>
+                            </template>
+                            <template if:false={u.reads.length}>
+                              <span class="aca-muted">—</span>
+                            </template>
+                          </div>
+                        </div>
+
+                        <div class="aca-set">
+                          <div class="aca-set-h">Writes</div>
+                          <div class="aca-pillrow">
+                            <template for:each={u.writes} for:item="f">
+                              <span key={f} class="aca-pill aca-pill--w">{f}</span>
+                            </template>
+                            <template if:false={u.writes.length}>
+                              <span class="aca-muted">—</span>
+                            </template>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </template>
+                </div>
+
+                <div class="aca-panel">
+                  <div class="aca-panel-h">Cycles</div>
+
+                  <template if:true={hasCycles}>
+                    <template for:each={result.cycles} for:item="c">
+                      <div key={c.cycleId} class="aca-cycle">
+                        <div class="aca-cycle-top">
+                          <div class="aca-cycle-id">{c.cycleId}</div>
+                          <div class="aca-cycle-risk">Risk: {c.risk}</div>
+                        </div>
+
+                        <div class="aca-cycle-sub">
+                          Fields:
+                          <template for:each={c.fieldsInCycle} for:item="f">
+                            <span key={f} class="aca-pill aca-pill--w">{f}</span>
+                          </template>
+                        </div>
+
+                        <div class="aca-cycle-sub slds-m-top_x-small">
+                          Path:
+                          <template for:each={c.pathUnitIds} for:item="pid">
+                            <span key={pid} class="aca-pill">{pid}</span>
+                          </template>
+                        </div>
+
+                        <div class="aca-cycle-repro slds-m-top_small">
+                          <div class="aca-set-h">Suggested minimal reproducer</div>
+                          <pre class="aca-pre">{c.suggestedReproducer}</pre>
+                        </div>
+                      </div>
+                    </template>
+                  </template>
+
+                  <template if:false={hasCycles}>
+                    <div class="aca-muted">No cycles detected. Under this effect model, the system converges.</div>
+                  </template>
+                </div>
+              </div>
+            </template>
+
+            <template if:false={result}>
+              <div class="aca-muted">Run an analysis to view units, cycles, and reproducers.</div>
+            </template>
+          </div>
+        </lightning-card>
+      </div>
+    </div>
+  </div>
+</template>

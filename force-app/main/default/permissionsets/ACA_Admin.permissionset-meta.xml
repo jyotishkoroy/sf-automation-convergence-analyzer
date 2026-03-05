@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+  <label>ACA Admin</label>
+  <description>Admin permissions for Automation Convergence Analyzer</description>
+  <hasActivationRequired>false</hasActivationRequired>
+
+  <userPermissions><name>ApiEnabled</name><enabled>true</enabled></userPermissions>
+  <userPermissions><name>ViewSetup</name><enabled>true</enabled></userPermissions>
+  <userPermissions><name>AuthorApex</name><enabled>true</enabled></userPermissions>
+
+  <classAccesses><apexClass>ACA_AnalyzerController</apexClass><enabled>true</enabled></classAccesses>
+  <classAccesses><apexClass>ACA_Analyzer</apexClass><enabled>true</enabled></classAccesses>
+  <classAccesses><apexClass>ACA_ToolingClient</apexClass><enabled>true</enabled></classAccesses>
+
+  <objectPermissions>
+    <object>ACA_Run__c</object>
+    <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
+    <modifyAllRecords>true</modifyAllRecords><viewAllRecords>true</viewAllRecords>
+  </objectPermissions>
+
+  <tabSettings><tab>ACA_Convergence_Analyzer</tab><visibility>Visible</visibility></tabSettings>
+  <tabSettings><tab>ACA_Run__c</tab><visibility>Visible</visibility></tabSettings>
+</PermissionSet>

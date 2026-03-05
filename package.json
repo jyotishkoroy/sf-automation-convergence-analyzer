@@ -1,0 +1,11 @@
+{
+  "name": "automation-convergence-analyzer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Salesforce Automation Convergence Analyzer \u2014 fixed-point checker for record-triggered automation (Flow + Apex).",
+  "license": "Apache-2.0",
+  "author": "Jyotishko Roy (https://orcid.org/0009-0000-2837-4731)",
+  "scripts": {
+    "test:apex": "sfdx force:apex:test:run -c -r human"
+  }
+}

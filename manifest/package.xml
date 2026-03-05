@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+  <types><members>ACA_Run__c</members><name>CustomObject</name></types>
+  <types><members>ACA_Admin</members><name>PermissionSet</name></types>
+  <types><members>ACA_Convergence_Analyzer</members><name>FlexiPage</name></types>
+  <types><members>ACA_Convergence_Analyzer</members><name>CustomTab</name></types>
+  <types><members>ACA_Run__c</members><name>CustomTab</name></types>
+  <types><members>ACA_Lab</members><name>CustomApplication</name></types>
+  <types><members>acaConvergenceAnalyzer</members><name>LightningComponentBundle</name></types>
+  <types>
+    <members>ACA_Errors</members>
+    <members>ACA_Json</members>
+    <members>ACA_ToolingClient</members>
+    <members>ACA_EffectModel</members>
+    <members>ACA_EffectExtractor</members>
+    <members>ACA_Graph</members>
+    <members>ACA_CycleFinder</members>
+    <members>ACA_Reproducer</members>
+    <members>ACA_RunService</members>
+    <members>ACA_Analyzer</members>
+    <members>ACA_AnalyzerController</members>
+    <members>ACA_ToolingClientMock</members>
+    <members>ACA_AnalyzerTest</members>
+    <name>ApexClass</name>
+  </types>
+  <version>60.0</version>
+</Package>
